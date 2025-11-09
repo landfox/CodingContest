@@ -4,13 +4,12 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.List;
 
 public record SublevelFiles(File inputFile, FileOutputStream output) {
 
-    public List<String> inputLines() {
+    public InputLines inputLines() {
         try {
-            return Files.readAllLines(inputFile.toPath());
+            return new InputLines(Files.readAllLines(inputFile.toPath()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

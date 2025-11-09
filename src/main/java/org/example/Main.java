@@ -22,7 +22,7 @@ public class Main {
     private void runSublevel(int sublevel, LevelFilesLoader filesLoader) {
         SublevelFiles sublevelFiles = filesLoader.loadSublevel(sublevel);
 
-        System.out.println(sublevelFiles.inputLines().size());
+        System.out.println(sublevelFiles.inputLines().getInputLines().size());
         sublevelFiles.writeLine("test " + sublevel);
         sublevelFiles.close();
     }
