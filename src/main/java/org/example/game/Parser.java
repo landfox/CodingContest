@@ -18,7 +18,7 @@ public class Parser {
         ArrayList<Room> rooms = new ArrayList<>();
         for (int i = 0; i < roomNumber; i++) {
             List<Integer> roomLength = inputLines.nextInts();
-            assertListSize(roomLength, 2);
+            assertListSize(roomLength, 3);
             rooms.add(new Room(roomLength.get(0), roomLength.get(1)));
         }
         return new Context(rooms);
