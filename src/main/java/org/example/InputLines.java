@@ -7,6 +7,8 @@ import java.util.List;
 public class InputLines {
     private final List<String> inputLines;
     private final Iterator<String> lines;
+    private int currentLineNumber = 0;
+    private String currentLine = "";
 
     public InputLines(List<String> inputLines) {
         this.inputLines = inputLines;
@@ -18,23 +20,29 @@ public class InputLines {
     }
 
     public String nextLine() {
-        return lines.next();
+        currentLine = lines.next();
+        currentLineNumber++;
+        return currentLine;
+    }
+
+    public String currentDebugLine() {
+        return currentLineNumber + ": " + currentLine;
     }
 
     public int nextInt() {
-        return Integer.parseInt(lines.next());
+        return Integer.parseInt(nextLine());
     }
 
     public long nextLong() {
-        return Long.parseLong(lines.next());
+        return Long.parseLong(nextLine());
     }
 
     public float nextFloat() {
-        return Float.parseFloat(lines.next());
+        return Float.parseFloat(nextLine());
     }
 
     public double nextDouble() {
-        return Double.parseDouble(lines.next());
+        return Double.parseDouble(nextLine());
     }
 
     public List<String> nextStrings() {
@@ -42,7 +50,7 @@ public class InputLines {
     }
 
     public List<String> nextStrings(String regex, int limit) {
-        return Arrays.stream(lines.next().split(regex, limit))
+        return Arrays.stream(nextLine().split(regex, limit))
                 .toList();
     }
 
@@ -51,7 +59,7 @@ public class InputLines {
     }
 
     public List<Integer> nextInts(String regex, int limit) {
-        return Arrays.stream(lines.next().split(regex, limit))
+        return Arrays.stream(nextLine().split(regex, limit))
                 .map(Integer::parseInt)
                 .toList();
     }
@@ -61,7 +69,7 @@ public class InputLines {
     }
 
     public List<Long> nextLongs(String regex, int limit) {
-        return Arrays.stream(lines.next().split(regex, limit))
+        return Arrays.stream(nextLine().split(regex, limit))
                 .map(Long::parseLong)
                 .toList();
     }
@@ -71,7 +79,7 @@ public class InputLines {
     }
 
     public List<Float> nextFloats(String regex, int limit) {
-        return Arrays.stream(lines.next().split(regex, limit))
+        return Arrays.stream(nextLine().split(regex, limit))
                 .map(Float::parseFloat)
                 .toList();
     }
@@ -81,7 +89,7 @@ public class InputLines {
     }
 
     public List<Double> nextDoubles(String regex, int limit) {
-        return Arrays.stream(lines.next().split(regex, limit))
+        return Arrays.stream(nextLine().split(regex, limit))
                 .map(Double::parseDouble)
                 .toList();
     }
