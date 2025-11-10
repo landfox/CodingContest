@@ -1,7 +1,7 @@
 package org.example;
 
 import org.example.game.Context;
-import org.example.game.Level4;
+import org.example.game.Level6;
 import org.example.game.Parser;
 
 public class Main {
@@ -13,10 +13,10 @@ public class Main {
     }
 
     void run() {
-        LevelFilesLoader filesLoader = new LevelFilesLoader(ROOT, "roomPlanner", 5);
+        LevelFilesLoader filesLoader = new LevelFilesLoader(ROOT, "roomPlanner", 6);
 
-        int startSublevel = 0;
-        int endSublevel = 5;
+        int startSublevel = 1;
+        int endSublevel = 1;
 
         for (int sublevel = startSublevel; sublevel <= endSublevel; sublevel++) {
             runSublevel(sublevel, filesLoader);
@@ -28,8 +28,8 @@ public class Main {
 
         Parser parser = new Parser(sublevelFiles.inputLines());
         Context context = parser.parse();
-        Level4 level4 = new Level4(context, sublevelFiles);
-        level4.run();
+        Level6 level6 = new Level6(context, sublevelFiles);
+        level6.run();
 
         System.out.println(sublevelFiles.inputLines().getInputLines().size());
         sublevelFiles.close();

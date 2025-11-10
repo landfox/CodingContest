@@ -5,10 +5,6 @@ import java.util.List;
 
 public interface RectangleDesk extends Desk {
 
-    int width();
-
-    int height();
-
     default List<Coord> getAllNextSurroundingCoords() {
         List<Coord> coords = new ArrayList<>();
         for (int x = x() - 2; x < x() + width() + 2; x++) {

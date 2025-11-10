@@ -6,15 +6,18 @@ import java.util.stream.Stream;
 
 public class RoomPlanner {
 
+    public static final Random RANDOM = new Random(55654653);
     private final Room room;
+    private final boolean favorWalls;
+    private final boolean stronglyFavorWalls;
+    private final boolean disfavorWalls;
     private Set<Coord> considerCoords = new HashSet<>();
     private int deskCount = 0;
-    private final boolean favorWalls;
-    private final boolean disfavorWalls;
 
-    public RoomPlanner(Room room, boolean favorWalls, boolean disfavorWalls) {
+    public RoomPlanner(Room room, boolean favorWalls, boolean stronglyFavorWalls, boolean disfavorWalls) {
         this.room = room;
         this.favorWalls = favorWalls;
+        this.stronglyFavorWalls = stronglyFavorWalls;
         this.disfavorWalls = disfavorWalls;
     }
 
@@ -85,11 +88,21 @@ public class RoomPlanner {
             double usedFieldsValue = surroundingCoords
                     .stream().mapToDouble(coord -> room.getMap().getField(coord).getValue())
                     .sum();
-            boolean outside = surroundingCoords.stream().anyMatch(coord -> coord.x() < 0 || coord.x() >= room.getWidth() || coord.y() < 0 || coord.y() >= room.getHeight());
-            if (outside && favorWalls) {
+            int deskSize = Math.max(desk.width(), desk.height());
+            long outside = surroundingCoords.stream().filter(coord -> {
+                return coord.x() < deskSize
+                        || coord.x() >= room.getWidth() - deskSize
+                        || coord.y() < deskSize
+                        || coord.y() >= room.getHeight() - deskSize;
+            }).count();
+            usedFieldsValue += RANDOM.nextDouble() * deskSize/2;
+            if (outside > 0 && favorWalls) {
                 usedFieldsValue -= 0.5f;
             }
-            if (outside && disfavorWalls) {
+            if (outside > 0 && stronglyFavorWalls) {
+                usedFieldsValue += outside;
+            }
+            if (outside > 0 && disfavorWalls) {
                 usedFieldsValue += 0.5f;
             }
             return Stream.of(new DeskProposition(desk, usedFieldsValue));
@@ -105,6 +118,9 @@ public class RoomPlanner {
     }
 
     private List<Desk> getAvailableDesksFor(int x, int y) {
-        return List.of(new Desk2x1(x, y), new Desk1x2(x, y));
+        return List.of(
+                new UniversalRentangleDesk(x, y, room.getDeskLength(), 1),
+                new UniversalRentangleDesk(x, y, 1, room.getDeskLength())
+        );
     }
 }

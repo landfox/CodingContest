@@ -18,8 +18,8 @@ public class Parser {
         ArrayList<Room> rooms = new ArrayList<>();
         for (int i = 0; i < roomNumber; i++) {
             List<Integer> roomLine = inputLines.nextInts();
-            assertListSize(roomLine, 3);
-            rooms.add(new Room(i, roomLine.get(0), roomLine.get(1), roomLine.get(2)));
+            assertListSize(roomLine, 4);
+            rooms.add(new Room(i, roomLine.get(0), roomLine.get(1), roomLine.get(2), roomLine.get(3)));
         }
         return new Context(rooms);
     }

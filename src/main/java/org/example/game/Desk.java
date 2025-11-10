@@ -8,6 +8,10 @@ public interface Desk {
 
     int y();
 
+    int width();
+
+    int height();
+
     List<Coord> getAllCoords();
 
     List<Coord> getAllSurroundingCoords();

@@ -3,7 +3,7 @@ package org.example.game;
 public class RoomField {
 
     public static final int EMPTY_ID = 0;
-    public static final RoomField UNAVAILABLE = new RoomField(-1).value(0.0f);
+    public static final RoomField UNAVAILABLE = new RoomField(-1).value(-0.1f);
     private int deskId;
     private float value;
     private boolean nextToDesk = false;

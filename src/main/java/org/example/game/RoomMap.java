@@ -20,7 +20,7 @@ public class RoomMap {
                 RoomField field = new RoomField();
                 map.get(x).put(y, field);
                 if (x == 0 || x == width - 1 || y == 0 || y == height - 1) {
-                    field.setValue(2.5f);
+                    field.setValue(2f);
                 } else {
                     field.setValue(1f);
                 }
@@ -85,7 +85,7 @@ public class RoomMap {
         surroundingCoords.forEach(coord -> {
             RoomField field = getField(coord);
             if (field.isInsideRoom()){
-                field.setValue(-0.00f);
+                field.setValue(-0.3f);
                 field.setNextToDesk();
             }
         });
