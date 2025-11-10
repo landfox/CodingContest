@@ -2,12 +2,12 @@ package org.example.game;
 
 import org.example.SublevelFiles;
 
-public class Level3 {
+public class Level4 {
 
     private final Context context;
     private final SublevelFiles sublevelFiles;
 
-    public Level3(Context context, SublevelFiles sublevelFiles) {
+    public Level4(Context context, SublevelFiles sublevelFiles) {
         this.context = context;
         this.sublevelFiles = sublevelFiles;
     }
@@ -23,7 +23,9 @@ public class Level3 {
 
         for (int y = 0; y < room.getHeight(); y++) {
             for (int x = 0; x < room.getWidth(); x++) {
-                sublevelFiles.write(room.getMap().getField(x, y).getDeskId() + " ");
+                int deskId = room.getMap().getField(x, y).getDeskId();
+                String sign = deskId > 0 ? "X" : ".";
+                sublevelFiles.write(sign);
             }
             sublevelFiles.newLine();
         }
