@@ -9,13 +9,17 @@ public class RoomPlanner {
     private final Room room;
     private Set<Coord> considerCoords = new HashSet<>();
     private int deskCount = 0;
+    private final boolean favorWalls;
+    private final boolean disfavorWalls;
 
-    public RoomPlanner(Room room) {
+    public RoomPlanner(Room room, boolean favorWalls, boolean disfavorWalls) {
         this.room = room;
+        this.favorWalls = favorWalls;
+        this.disfavorWalls = disfavorWalls;
     }
 
 
-    public void plan() {
+    public boolean plan() {
         addInitialConsiderCoords();
         while (true) {
             boolean deskAddedSuccessfully = tryAddNextDesk();
@@ -31,7 +35,10 @@ public class RoomPlanner {
             System.out.println("Wrong number od desks for room: " + room.getId() + " (" + room.getWidth() + ":"
                     + room.getHeight() + ")" + ". Planed: " + deskCount
                     + ". Needed: " + room.getNumberOfDesks());
+            return false;
 //            throw new IllegalStateException("Wrong number od desks");
+        } else {
+            return true;
         }
     }
 
@@ -79,8 +86,11 @@ public class RoomPlanner {
                     .stream().mapToDouble(coord -> room.getMap().getField(coord).getValue())
                     .sum();
             boolean outside = surroundingCoords.stream().anyMatch(coord -> coord.x() < 0 || coord.x() >= room.getWidth() || coord.y() < 0 || coord.y() >= room.getHeight());
-            if (outside) {
-//                usedFieldsValue += 0.5f;
+            if (outside && favorWalls) {
+                usedFieldsValue -= 0.5f;
+            }
+            if (outside && disfavorWalls) {
+                usedFieldsValue += 0.5f;
             }
             return Stream.of(new DeskProposition(desk, usedFieldsValue));
         }

@@ -16,6 +16,10 @@ public final class Room {
         this.height = height;
     }
 
+    public Room cleanCopy(){
+        return new Room(id, width, height, numberOfDesks);
+    }
+
     public int getTableXLength() {
         return width / 3;
     }

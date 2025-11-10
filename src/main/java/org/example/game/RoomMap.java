@@ -20,7 +20,7 @@ public class RoomMap {
                 RoomField field = new RoomField();
                 map.get(x).put(y, field);
                 if (x == 0 || x == width - 1 || y == 0 || y == height - 1) {
-                    field.setValue(2.0f);
+                    field.setValue(2.5f);
                 } else {
                     field.setValue(1f);
                 }

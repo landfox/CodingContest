@@ -18,19 +18,33 @@ public class Level4 {
     }
 
     private void calculateRoom(Room room) {
-        RoomPlanner planner = new RoomPlanner(room);
-        planner.plan();
+        RoomPlanner planner = new RoomPlanner(room, false, false);
+        boolean done = planner.plan();
+        if (!done) {
+            room = room.cleanCopy();
+            planner = new RoomPlanner(room, false, true);
+            done = planner.plan();
+            if (!done) {
+                room = room.cleanCopy();
+                planner = new RoomPlanner(room, true, false);
+                done = planner.plan();
+                if (!done) {
+                    throw new IllegalStateException("sad for room: " + room.getId());
+                }
+            }
+        }
 
-        sublevelFiles.writeLine("Room: " + room.getId());
+
+//        sublevelFiles.writeLine("Room: " + room.getId());
         for (int y = 0; y < room.getHeight(); y++) {
             for (int x = 0; x < room.getWidth(); x++) {
                 int deskId = room.getMap().getField(x, y).getDeskId();
                 String sign = deskId > 0 ? "X" : ".";
-//                sublevelFiles.write(sign);
-                if (deskId < 10) {
-                    sublevelFiles.write("0");
-                }
-                sublevelFiles.write(deskId + " ");
+                sublevelFiles.write(sign);
+//                if (deskId < 10) {
+//                    sublevelFiles.write("0");
+//                }
+//                sublevelFiles.write(deskId + " ");
             }
             sublevelFiles.newLine();
         }
