@@ -17,7 +17,13 @@ public class RoomMap {
         for (int x = 0; x < width; x++) {
             map.put(x, new HashMap<>());
             for (int y = 0; y < height; y++) {
-                map.get(x).put(y, new RoomField());
+                RoomField field = new RoomField();
+                map.get(x).put(y, field);
+                if (x == 0 || x == width - 1 || y == 0 || y == height - 1) {
+                    field.setValue(2.0f);
+                } else {
+                    field.setValue(1f);
+                }
             }
         }
     }
@@ -38,14 +44,23 @@ public class RoomMap {
 
     public boolean tryAddDesk(Desk desk, int id) {
         List<Coord> deskCoords = desk.getAllCoords();
-        boolean allNeededFieldsEmpty = deskCoords.stream().allMatch(coord -> getField(coord).getDeskId() == 0);
-        boolean allSurroundingNotTable = desk.getAllSurroundingCoords().stream()
-                .allMatch(coord -> getField(coord).getDeskId() < 1);
-        if (allNeededFieldsEmpty && allSurroundingNotTable) {
-            addDesk(deskCoords, id);
+        List<Coord> allSurroundingCoords = desk.getAllSurroundingCoords();
+        if (canDeskBeAdded(deskCoords, allSurroundingCoords)) {
+            addDesk(deskCoords, allSurroundingCoords, id);
             return true;
         } else {
-            return tryAddRotated(desk, id);
+            return false;
+        }
+    }
+
+    public boolean canDeskBeAdded(List<Coord> deskCoords, List<Coord> surroundingCoords) {
+        boolean allNeededFieldsEmpty = deskCoords.stream().allMatch(coord -> getField(coord).getDeskId() == 0);
+        boolean allSurroundingNotTable = surroundingCoords.stream()
+                .allMatch(coord -> getField(coord).getDeskId() < 1);
+        if (allNeededFieldsEmpty && allSurroundingNotTable) {
+            return true;
+        } else {
+            return false;
         }
     }
 
@@ -61,20 +76,18 @@ public class RoomMap {
         return builder.toString();
     }
 
-    private boolean tryAddRotated(Desk desk, int id) {
-        List<Coord> rotatedCoords = desk.getAllRotatedCoords();
-        boolean allNeededFieldsEmpty = rotatedCoords.stream().allMatch(coord -> getField(coord).getDeskId() == 0);
-        boolean allSurroundingNotTable = desk.getAllSurroundingRotatedCoords().stream()
-                .allMatch(coord -> getField(coord).getDeskId() < 1);
-        if (allNeededFieldsEmpty && allSurroundingNotTable) {
-            addDesk(rotatedCoords, id);
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    private void addDesk(List<Coord> coords, int deskId) {
-        coords.forEach(coord -> map.get(coord.x()).get(coord.y()).setDeskId(deskId));
+    private void addDesk(List<Coord> coords, List<Coord> surroundingCoords, int deskId) {
+        coords.forEach(coord -> {
+            RoomField field = map.get(coord.x()).get(coord.y());
+            field.setDeskId(deskId);
+            field.setValue(0);
+        });
+        surroundingCoords.forEach(coord -> {
+            RoomField field = getField(coord);
+            if (field.isInsideRoom()){
+                field.setValue(-0.00f);
+                field.setNextToDesk();
+            }
+        });
     }
 }

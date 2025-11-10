@@ -2,12 +2,14 @@ package org.example.game;
 
 public final class Room {
 
+    private final int id;
     private final int width;
     private final int height;
     private final int numberOfDesks;
     private final RoomMap map;
 
-    public Room(int width, int height, int numberOfDesks) {
+    public Room(int id, int width, int height, int numberOfDesks) {
+        this.id = id;
         this.numberOfDesks = numberOfDesks;
         this.map = new RoomMap(width, height);
         this.width = width;
@@ -32,5 +34,9 @@ public final class Room {
 
     public int getNumberOfDesks() {
         return numberOfDesks;
+    }
+
+    public int getId() {
+        return id;
     }
 }

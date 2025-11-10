@@ -13,7 +13,7 @@ public class Main {
     }
 
     void run() {
-        LevelFilesLoader filesLoader = new LevelFilesLoader(ROOT, "roomPlanner", 4);
+        LevelFilesLoader filesLoader = new LevelFilesLoader(ROOT, "roomPlanner", 5);
 
         int startSublevel = 0;
         int endSublevel = 5;

@@ -19,7 +19,7 @@ public class Parser {
         for (int i = 0; i < roomNumber; i++) {
             List<Integer> roomLine = inputLines.nextInts();
             assertListSize(roomLine, 3);
-            rooms.add(new Room(roomLine.get(0), roomLine.get(1), roomLine.get(2)));
+            rooms.add(new Room(i, roomLine.get(0), roomLine.get(1), roomLine.get(2)));
         }
         return new Context(rooms);
     }
